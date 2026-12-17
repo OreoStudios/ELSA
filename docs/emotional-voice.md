@@ -1,0 +1,3 @@
+# Emotional voice baseline
+The Java engine blends emotion intensity and confidence into bounded prosody plans. Kokoro uses the French female ff_siwis voice on CPU. The private authenticated synthesis endpoint generates 24 kHz mono WAV, applying speed, gain and pauses between generated chunks. Pitch is planned but not yet applied to audio.
+Install Kokoro and its system phonemizer dependencies (including espeak-ng); model files may download at first use. Dependencies are not yet locked. Java-to-worker synthesis transport, playback, spontaneous speech, pitch processing, laughter, whispers, breathing, calibration and real-model tests remain pending. No microphone or speaker is activated automatically.
