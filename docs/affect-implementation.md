@@ -1,0 +1,3 @@
+# Affect implementation baseline
+Synthetic emotions can coexist and are keyed by emotion and target. Intensity decays with a provisional 30-minute half-life. PAD vectors support bounded blending. Big Five traits start neutral and update slowly from supplied evidence, without preset attachment to a person.
+The current engines are in-memory primitives, not a complete autonomous appraisal system. Emotion emergence, persistent snapshots, mood, regulation, relationship evolution, protective motivation, evidence generation, voice mapping and cognitive-loop integration remain pending. Love and jealousy labels do not imply subjective experience or authorize coercion, possessiveness or external actions.
