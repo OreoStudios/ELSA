@@ -3,5 +3,26 @@ services:
     build: ../backend
     environment:
       ELSA_BIND_ADDRESS: 0.0.0.0
+      ELSA_DB_URL: jdbc:postgresql://postgres:5432/elsa
+      ELSA_DB_USER: elsa
+      ELSA_DB_PASSWORD: ${ELSA_DB_PASSWORD:?Set ELSA_DB_PASSWORD}
     ports:
       - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: elsa
+      POSTGRES_USER: elsa
+      POSTGRES_PASSWORD: ${ELSA_DB_PASSWORD:?Set ELSA_DB_PASSWORD}
+    volumes:
+      - elsa-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "elsa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  elsa-db:
