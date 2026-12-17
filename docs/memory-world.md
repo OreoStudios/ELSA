@@ -1,0 +1,3 @@
+# Memory and world foundation
+Working memory is bounded and transient. Persistent memories are classified as episodic, semantic, procedural or autobiographical, with provenance and confidence. World observations preserve competing evidence rather than overwriting it as truth.
+These internal services are not exposed through a public endpoint or connected to automatic audio ingestion. Personal data ingestion must enforce subject-specific consent before persistence. Subject attribution, deletion, retention, pgvector embeddings, semantic retrieval, consolidation, contradiction resolution and cognitive integration remain pending. No model retraining is performed.
