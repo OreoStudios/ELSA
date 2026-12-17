@@ -1,0 +1,4 @@
+# Speaker identity baseline
+SpeechBrain ECAPA-TDNN generates 192-dimensional speaker embeddings on CPU from presegmented single-speaker PCM. Java compares consented templates with cosine similarity and rejects unknown or ambiguous matches. Threshold 0.8 and margin 0.1 are provisional, not validated biometric operating points.
+Templates are process-local only, with explicit removal and consent rechecking before matching. The capture authorization flag is an internal placeholder, not a trusted external authorization mechanism. Never use speaker matching for authentication. No public endpoint or automatic enrollment is enabled.
+Diarization, trusted consent enforcement, encrypted persistent templates, immediate revocation propagation, speaker quality checks, presentation workflow, worker transport and real-model accuracy tests remain pending. Only voluntarily enrolled people may be matched; unknown speakers remain unknown.
