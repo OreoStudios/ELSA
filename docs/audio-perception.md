@@ -1,0 +1,4 @@
+# Audio perception baseline
+The private Python worker accepts mono signed 16-bit little-endian PCM at 16 kHz, at most 30 seconds per request. Silero VAD detects speech; faster-whisper base uses CPU INT8 and automatic language detection. Models may download on first use. Raw audio is not deliberately persisted.
+Run from audio-worker with ELSA_AUDIO_TOKEN set: uvicorn elsa_audio.api:app --host 127.0.0.1 --port 8090. Configure the same token in Java using ELSA_AUDIO_TOKEN. The Java gateway checks ambient consent for the supplied subject; a trusted capture layer must establish all speakers' consent before forwarding any audio.
+Dependencies are provisional and unpinned. Streaming, microphone capture, echo cancellation, timeouts, admission control, speaker identity, revocation during inference and end-to-end verification remain pending. Do not expose the worker publicly or use it for covert recording.
