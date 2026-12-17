@@ -6,7 +6,10 @@ from starlette.concurrency import run_in_threadpool
 from .pcm import MAX_BYTES
 from .perception import AudioPerception
 
+from .voice_api import router as voice_router
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(voice_router)
 
 @lru_cache(maxsize=1)
 def engine():
