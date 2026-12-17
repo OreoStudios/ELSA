@@ -1,0 +1,2 @@
+# Identity and consent foundation
+The database assigns a stable UUID to one ELSA instance. Consent is explicit, scoped per subject and denied by default. Revocation changes the stored decision immediately. No public API exposes consent mutation yet; a future authenticated gateway must verify the subject and enforce the decision at capture and processing boundaries. Revocation-driven deletion and consent audit history remain pending. No audio capture is enabled.
