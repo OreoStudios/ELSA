@@ -1,6 +1,16 @@
 spring:
   application:
     name: elsa
+  ai:
+    ollama:
+      base-url: ${ELSA_OLLAMA_URL:http://localhost:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        options:
+          model: ${ELSA_MODEL:qwen3:4b}
+          num-gpu: 0
+          num-ctx: 4096
   datasource:
     url: ${ELSA_DB_URL:jdbc:postgresql://localhost:5432/elsa}
     username: ${ELSA_DB_USER:elsa}
