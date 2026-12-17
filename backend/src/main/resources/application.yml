@@ -1,6 +1,10 @@
 spring:
   application:
     name: elsa
+  datasource:
+    url: ${ELSA_DB_URL:jdbc:postgresql://localhost:5432/elsa}
+    username: ${ELSA_DB_USER:elsa}
+    password: ${ELSA_DB_PASSWORD}
 server:
   address: ${ELSA_BIND_ADDRESS:127.0.0.1}
   port: ${ELSA_PORT:8080}
