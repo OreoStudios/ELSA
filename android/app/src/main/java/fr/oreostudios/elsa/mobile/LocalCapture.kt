@@ -13,9 +13,13 @@ class LocalCapture : AutoCloseable {
         val size = AudioRecord.getMinBufferSize(16000,
             AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         require(size > 0)
-        val audio = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,
-            16000, AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT, size * 2)
+        val audio = try {
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                16000, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, size * 2)
+        } catch (e: SecurityException) {
+            throw IllegalStateException("Microphone permission denied", e)
+        }
         recorder = audio
         try {
             check(audio.state == AudioRecord.STATE_INITIALIZED)
